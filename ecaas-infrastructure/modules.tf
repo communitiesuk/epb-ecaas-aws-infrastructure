@@ -6,7 +6,10 @@ module "access" {
   source        = "./modules/access"
   ci_account_id = var.ci_account_id
   deployable_lambda_arns = compact(
-    [module.fhs_monolith_lambda.lambda_arn,
+    [
+      module.fhs_monolith_lambda.lambda_arn,
+      module.fhs_lambda[0].lambda_arn,
+      module.hem_worker_lambda[0].lambda_arn,
       module.front_end.front_end_lambda_arn,
       module.pcdb_sync.pcdb_sync_lambda_arn,
       local.brel_generator_arn
