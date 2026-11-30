@@ -29,12 +29,7 @@ resource "aws_iam_role_policy" "ci_api_gateway_policy" {
           "lambda:GetFunction",
           "lambda:GetFunctionConfiguration",
         ]
-        Resource = compact([
-          var.fhs_lambda_arn,
-          var.front_end_lambda_arn,
-          var.pcdb_sync_lambda_arn,
-          var.brel_pdf_generator_lambda_arn
-        ])
+        Resource = var.deployable_lambda_arns
       },
       {
         Effect = "Allow"

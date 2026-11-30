@@ -2,23 +2,11 @@ variable "ci_account_id" {
   type = string
 }
 
-variable "fhs_lambda_arn" {
-  type = string
-}
-
-variable "front_end_lambda_arn" {
-  type = string
+variable "deployable_lambda_arns" {
+  type = list(string)
 }
 
 variable "front_end_s3_arn" {
-  type = string
-}
-
-variable "pcdb_sync_lambda_arn" {
-  type = string
-}
-
-variable "brel_pdf_generator_lambda_arn" {
   type = string
 }
 
