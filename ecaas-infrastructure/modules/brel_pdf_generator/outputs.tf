@@ -3,6 +3,7 @@ output "brel_pdf_generator_lambda_arn" {
   description = "The ARN of the BREL PDF Generator Lambda"
 }
 
+# TODO: Remove alongside aws_lambda_function_url.brel_pdf_generator_lambda_url before release to production.
 output "brel_pdf_generator_lambda_function_url" {
   description = "Function URL for the BREL PDF Generator Lambda"
   value       = aws_lambda_function_url.brel_pdf_generator_lambda_url.function_url

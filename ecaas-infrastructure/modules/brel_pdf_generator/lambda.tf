@@ -39,7 +39,7 @@ resource "aws_lambda_function" "brel_pdf_generator_lambda" {
   runtime       = "nodejs22.x"
   architectures = ["arm64"]
   memory_size   = 2048
-  timeout       = 30
+  timeout       = 60
   layers        = [aws_lambda_layer_version.chromium_layer.arn]
   kms_key_arn   = aws_kms_key.brel_pdf_generator.arn
 
@@ -55,6 +55,7 @@ resource "aws_lambda_function" "brel_pdf_generator_lambda" {
   }
 }
 
+# TODO: Temporary Function URL for manual Postman testing in integration - remove before releasing to production.
 resource "aws_lambda_function_url" "brel_pdf_generator_lambda_url" {
   function_name      = aws_lambda_function.brel_pdf_generator_lambda.function_name
   authorization_type = "AWS_IAM"
@@ -118,11 +119,11 @@ data "aws_iam_policy_document" "invoke_brel_pdf_generator_lambda" {
 }
 
 resource "aws_iam_policy" "invoke_brel_pdf_generator_lambda" {
-  name   = "hem-lambda-invoke-pdf"
+  name   = "fhs-lambda-invoke-pdf"
   policy = data.aws_iam_policy_document.invoke_brel_pdf_generator_lambda.json
 }
 
-resource "aws_iam_role_policy_attachment" "hem_invoke_pdf" {
+resource "aws_iam_role_policy_attachment" "fhs_lambda_invoke_pdf" {
   role       = var.invoking_role_name
   policy_arn = aws_iam_policy.invoke_brel_pdf_generator_lambda.arn
 }
@@ -160,7 +161,7 @@ resource "aws_iam_role_policy_attachment" "brel_pdf_s3_write" {
   policy_arn = aws_iam_policy.brel_pdf_s3_write.arn
 }
 
-data "aws_iam_policy_document" "hem_lambda_read_pdf" {
+data "aws_iam_policy_document" "fhs_lambda_read_pdf" {
   statement {
     effect = "Allow"
     actions = [
@@ -182,12 +183,12 @@ data "aws_iam_policy_document" "hem_lambda_read_pdf" {
   }
 }
 
-resource "aws_iam_policy" "hem_lambda_read_pdf" {
-  name   = "hem-lambda-read-brel-pdf"
-  policy = data.aws_iam_policy_document.hem_lambda_read_pdf.json
+resource "aws_iam_policy" "fhs_lambda_read_pdf" {
+  name   = "fhs-lambda-read-brel-pdf"
+  policy = data.aws_iam_policy_document.fhs_lambda_read_pdf.json
 }
 
-resource "aws_iam_role_policy_attachment" "hem_read_pdf" {
+resource "aws_iam_role_policy_attachment" "fhs_read_pdf" {
   role       = var.invoking_role_name
-  policy_arn = aws_iam_policy.hem_lambda_read_pdf.arn
+  policy_arn = aws_iam_policy.fhs_lambda_read_pdf.arn
 }
