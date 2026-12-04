@@ -23,7 +23,7 @@ resource "aws_lambda_layer_version" "chromium_layer" {
   description              = "Initial placeholder Chromium layer (managed by CI)"
   filename                 = data.archive_file.chromium_layer_placeholder_archive.output_path
   source_code_hash         = data.archive_file.chromium_layer_placeholder_archive.output_base64sha256
-  compatible_runtimes      = ["nodejs22.x"]
+  compatible_runtimes      = ["nodejs26.x"]
   compatible_architectures = ["arm64"]
 
   lifecycle {
@@ -36,7 +36,7 @@ resource "aws_lambda_function" "brel_pdf_generator_lambda" {
   function_name = "brel-pdf-generator-lambda"
   role          = aws_iam_role.brel_pdf_generator_lambda_role.arn
   handler       = "index.handler"
-  runtime       = "nodejs22.x"
+  runtime       = "nodejs26.x"
   architectures = ["arm64"]
   memory_size   = 2048
   timeout       = 60

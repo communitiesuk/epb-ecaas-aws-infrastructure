@@ -27,7 +27,7 @@ resource "aws_lambda_function" "pcdb_sync_lambda" {
   function_name = "ecaas-pcdb-sync-lambda"
   role          = aws_iam_role.pcdb_sync_lambda_role.arn
   handler       = "index.handler"
-  runtime       = "nodejs22.x"
+  runtime       = "nodejs26.x"
   architectures = ["arm64"]
   timeout       = 60
   memory_size   = 1024
