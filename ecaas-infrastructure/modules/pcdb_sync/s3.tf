@@ -25,6 +25,7 @@ data "aws_iam_policy_document" "s3_access_from_lambda" {
       type        = "AWS"
     }
     actions = [
+      "s3:DeleteObject",
       "s3:GetObject",
       "s3:ListBucket",
       "s3:PutObject",
