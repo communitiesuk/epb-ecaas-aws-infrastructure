@@ -52,3 +52,11 @@ variable "lambda_invoke_arn" {
 variable "lambda_function_name" {
   type = string
 }
+
+variable "pcdb_non_sensitive_bucket_name" {
+  type = string
+}
+
+variable "pcdb_non_sensitive_object_key" {
+  type = string
+}
