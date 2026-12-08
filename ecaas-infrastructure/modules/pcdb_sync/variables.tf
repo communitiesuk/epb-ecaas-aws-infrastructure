@@ -2,10 +2,6 @@ variable "environment" {
   type = string
 }
 
-variable "bucket_name" {
-  type = string
-}
-
 variable "non_sensitive_object_key" {
   type = string
 }

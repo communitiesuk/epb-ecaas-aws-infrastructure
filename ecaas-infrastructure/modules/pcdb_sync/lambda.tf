@@ -34,7 +34,7 @@ resource "aws_lambda_function" "pcdb_sync_lambda" {
 
   environment {
     variables = {
-      BUCKET_NAME               = var.bucket_name
+      BUCKET_NAME               = aws_s3_bucket.pcdb_s3.bucket
       NON_SENSITIVE_BUCKET_NAME = aws_s3_bucket.pcdb_non_sensitive.bucket
       NON_SENSITIVE_OBJECT_KEY  = var.non_sensitive_object_key
       EXPORT_FILENAME           = var.export_filename
