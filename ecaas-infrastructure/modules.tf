@@ -40,6 +40,8 @@ module "api_gateway" {
   environment           = var.environment
   lambda_invoke_arn     = module.fhs_monolith_lambda.lambda_invoke_arn
   lambda_function_name  = module.fhs_monolith_lambda.lambda_function_name
+  pcdb_non_sensitive_bucket_name = module.pcdb_sync.pcdb_sync_non_sensitive_bucket_name
+  pcdb_non_sensitive_object_key = local.pcdb_non_sensitive_object_key
 }
 
 module "fhs_monolith_lambda" {
