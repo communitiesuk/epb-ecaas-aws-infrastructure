@@ -6,6 +6,10 @@ variable "bucket_name" {
   type = string
 }
 
+variable "non_sensitive_object_key" {
+  type = string
+}
+
 variable "export_filename" {
   type = string
 }
