@@ -67,7 +67,7 @@ data "aws_iam_policy_document" "pcdb_non_sensitive" {
       "s3:PutObject",
     ]
     resources = [
-      "${aws_s3_bucket.pcdb_non_sensitive.arn}/latest.json"
+      "${aws_s3_bucket.pcdb_non_sensitive.arn}/${var.non_sensitive_object_key}"
     ]
   }
 }

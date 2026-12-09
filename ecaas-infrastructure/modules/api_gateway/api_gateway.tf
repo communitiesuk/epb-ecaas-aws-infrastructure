@@ -4,6 +4,7 @@ data "aws_region" "current" {}
 resource "aws_api_gateway_rest_api" "ecaas_api" {
   name        = "ECaas API"
   description = "API for ECaaS (Energy Calculation as a Service). Used for Home Energy Model calculations."
+  binary_media_types = ["application/gzip"]
 
   endpoint_configuration {
     types = ["REGIONAL"]
@@ -166,7 +167,7 @@ resource "aws_api_gateway_integration_response" "pcdb_products" {
 }
 
 resource "aws_iam_role" "pcdb_products" {
-  name = "pcdb-products-s3-read"
+  name = "pcdb-products-s3-role"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -221,11 +222,14 @@ resource "aws_api_gateway_deployment" "ecaas_api_deployment" {
       aws_api_gateway_rest_api.ecaas_api.id,
       aws_api_gateway_rest_api.ecaas_api.description,
       aws_api_gateway_rest_api.ecaas_api.root_resource_id,
+      aws_api_gateway_rest_api.ecaas_api.binary_media_types,
       aws_api_gateway_method.get_api_method,
       aws_api_gateway_method.hem_post_method,
+      aws_api_gateway_method.pcdb_products,
       aws_api_gateway_integration.gateway_integration.id,
+      aws_api_gateway_integration.hem_lambda.id,
+      aws_api_gateway_integration.pcdb_products.id,
       aws_api_gateway_integration_response.get_api_integration_response.response_templates,
-      aws_api_gateway_integration.hem_lambda.id
     ]))
   }
 

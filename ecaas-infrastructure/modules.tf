@@ -1,6 +1,6 @@
 locals {
   brel_generator_arn            = try(module.brel_pdf_generator[0].brel_pdf_generator_lambda_arn, null)
-  pcdb_non_sensitive_object_key = "latest.json"
+  pcdb_non_sensitive_object_key = "latest.gz"
 }
 
 module "access" {
