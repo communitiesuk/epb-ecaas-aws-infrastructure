@@ -8,8 +8,8 @@ module "access" {
   deployable_lambda_arns = compact(
     [
       module.fhs_monolith_lambda.lambda_arn,
-      module.fhs_lambda[0].lambda_arn,
-      module.hem_worker_lambda[0].lambda_arn,
+      module.fhs_lambda.lambda_arn,
+      module.hem_worker_lambda.lambda_arn,
       module.front_end.front_end_lambda_arn,
       module.pcdb_sync.pcdb_sync_lambda_arn,
       module.brel_pdf_generator.brel_pdf_generator_lambda_arn
@@ -63,7 +63,6 @@ module "fhs_lambda" {
   products_table_arn   = module.pcdb_sync.pcdb_sync_products_table_arn
   lambda_function_name = "fhs-lambda"
   environment          = var.environment
-  count                = var.environment == "ecaas-intg" ? 1 : 0
 
   providers = {
     aws = aws.home-region
@@ -80,7 +79,6 @@ module "hem_worker_lambda" {
   lambda_function_name = "hem-worker"
   lambda_memory_size   = 3072
   environment          = var.environment
-  count                = var.environment == "ecaas-intg" ? 1 : 0
 
   providers = {
     aws = aws.home-region
@@ -89,7 +87,7 @@ module "hem_worker_lambda" {
 
 module "hem_worker_step_function" {
   source            = "./modules/step_function"
-  worker_lambda_arn = module.hem_worker_lambda[0].lambda_arn
+  worker_lambda_arn = module.hem_worker_lambda.lambda_arn
 }
 
 # This being on us-east-1 is a requirement for CloudFront to use the SSL certificate
