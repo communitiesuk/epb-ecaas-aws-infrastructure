@@ -189,6 +189,11 @@ resource "aws_iam_role_policy" "pcdb_products" {
       Effect   = "Allow"
       Action   = ["s3:GetObject"]
       Resource = "arn:aws:s3:::${var.pcdb_non_sensitive_bucket_name}/${var.pcdb_non_sensitive_object_key}"
+      },
+      {
+        Effect   = "Allow"
+        Action   = ["s3:ListBucket"]
+        Resource = "arn:aws:s3:::${var.pcdb_non_sensitive_bucket_name}"
     }]
   })
 }
