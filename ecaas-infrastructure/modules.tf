@@ -32,16 +32,16 @@ module "cognito" {
 }
 
 module "api_gateway" {
-  source                = "./modules/api_gateway"
-  region                = var.region
-  domain_name           = var.api_domain_name
-  cdn_certificate_arn   = module.api_cdn_certificate.certificate_arn
-  gateway_authorizer_id = module.cognito.gateway_authorizer_id
-  environment           = var.environment
-  lambda_invoke_arn     = module.fhs_monolith_lambda.lambda_invoke_arn
-  lambda_function_name  = module.fhs_monolith_lambda.lambda_function_name
+  source                         = "./modules/api_gateway"
+  region                         = var.region
+  domain_name                    = var.api_domain_name
+  cdn_certificate_arn            = module.api_cdn_certificate.certificate_arn
+  gateway_authorizer_id          = module.cognito.gateway_authorizer_id
+  environment                    = var.environment
+  lambda_invoke_arn              = module.fhs_monolith_lambda.lambda_invoke_arn
+  lambda_function_name           = module.fhs_monolith_lambda.lambda_function_name
   pcdb_non_sensitive_bucket_name = module.pcdb_sync.pcdb_sync_non_sensitive_bucket_name
-  pcdb_non_sensitive_object_key = local.pcdb_non_sensitive_object_key
+  pcdb_non_sensitive_object_key  = local.pcdb_non_sensitive_object_key
 }
 
 module "fhs_monolith_lambda" {

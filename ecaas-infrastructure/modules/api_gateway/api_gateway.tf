@@ -2,8 +2,8 @@ data "aws_region" "current" {}
 
 # Set up API Gateway
 resource "aws_api_gateway_rest_api" "ecaas_api" {
-  name        = "ECaas API"
-  description = "API for ECaaS (Energy Calculation as a Service). Used for Home Energy Model calculations."
+  name               = "ECaas API"
+  description        = "API for ECaaS (Energy Calculation as a Service). Used for Home Energy Model calculations."
   binary_media_types = ["application/gzip"]
 
   endpoint_configuration {
