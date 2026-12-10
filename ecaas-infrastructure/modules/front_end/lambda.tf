@@ -32,6 +32,10 @@ resource "aws_lambda_function" "front_end_lambda" {
       NUXT_PUBLIC_ENVIRONMENT         = var.environment
       NODE_OPTIONS                    = "--import ./sentry.server.config.mjs"
       NUXT_PUBLIC_GTAG_ID             = var.gtag_id
+      BREL_DOWNLOAD_SECRET          = var.brel_download_secret
+      GOV_NOTIFY_API_KEY            = var.gov_notify_api_key
+      GOV_NOTIFY_TEMPLATE_DESIGN_ID = var.gov_notify_template_design_id
+      GOV_NOTIFY_TEMPLATE_BUILD_ID  = var.gov_notify_template_build_id
     }
   }
 
@@ -193,4 +197,41 @@ resource "aws_iam_policy" "dynamodb_lambda_policy" {
 resource "aws_iam_role_policy_attachment" "lambda_policy" {
   role       = aws_iam_role.front_end_lambda_role.name
   policy_arn = aws_iam_policy.dynamodb_lambda_policy.arn
+}
+
+data "aws_iam_policy_document" "lambda_brel_report_policy" {
+  statement {
+    effect = "Allow"
+
+    actions = [
+      "lambda:InvokeFunction"
+    ]
+
+    resources = [
+      "arn:aws:lambda:${var.region}:${data.aws_caller_identity.current.account_id}:function:brel-pdf-generator-lambda"
+    ]
+  }
+
+  statement {
+    effect = "Allow"
+
+    actions = [
+      "s3:GetObject"
+    ]
+
+    resources = [
+      "arn:aws:s3:::epb-ecaas-*-brel-pdf-storage-*/*"
+    ]
+  }
+}
+
+resource "aws_iam_policy" "lambda_brel_report_policy" {
+  name        = "lambda-brel-report-policy"
+  description = "IAM policy for front-end-lambda to invoke BREL PDF generator Lambda and sign S3 PDF downloads"
+  policy      = data.aws_iam_policy_document.lambda_brel_report_policy.json
+}
+
+resource "aws_iam_role_policy_attachment" "lambda_brel_report" {
+  role       = aws_iam_role.front_end_lambda_role.name
+  policy_arn = aws_iam_policy.lambda_brel_report_policy.arn
 }

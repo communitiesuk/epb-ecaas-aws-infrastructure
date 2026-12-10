@@ -121,6 +121,10 @@ module "front_end" {
   sentry_dsn            = var.sentry_dsn
   gtag_id               = var.gtag_id
   products_table_arn    = module.pcdb_sync.pcdb_sync_products_table_arn
+  brel_download_secret          = var.brel_download_secret
+  gov_notify_api_key            = var.gov_notify_api_key
+  gov_notify_template_design_id = var.gov_notify_template_design_id
+  gov_notify_template_build_id  = var.gov_notify_template_build_id
 }
 
 module "pcdb_sync" {
