@@ -74,9 +74,8 @@ resource "aws_iam_role_policy_attachment" "codebuild_api_gateway_policy" {
 
 
 resource "aws_iam_role_policy" "ci_brel_kms_policy" {
-  count = var.enable_brel_pdf_generator ? 1 : 0
-  name  = "ci_brel_kms_policy"
-  role  = aws_iam_role.ci_role.id
+  name = "ci_brel_kms_policy"
+  role = aws_iam_role.ci_role.id
 
   policy = jsonencode({
     Version = "2012-10-17"

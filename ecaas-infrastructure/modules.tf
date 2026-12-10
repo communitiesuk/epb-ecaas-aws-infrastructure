@@ -1,5 +1,4 @@
 locals {
-  brel_generator_arn            = try(module.brel_pdf_generator[0].brel_pdf_generator_lambda_arn, null)
   pcdb_non_sensitive_object_key = "latest.gz"
 }
 
@@ -13,14 +12,13 @@ module "access" {
       module.hem_worker_lambda[0].lambda_arn,
       module.front_end.front_end_lambda_arn,
       module.pcdb_sync.pcdb_sync_lambda_arn,
-      local.brel_generator_arn
+      module.brel_pdf_generator.brel_pdf_generator_lambda_arn
     ]
   )
   front_end_s3_arn               = module.front_end.front_end_s3_arn
-  enable_brel_pdf_generator      = var.environment == "ecaas-intg"
-  brel_lambda_assets_s3_arn      = try(module.brel_pdf_generator[0].lambda_assets_s3_arn, null)
-  chromium_layer_arn             = try(module.brel_pdf_generator[0].chromium_layer_arn, null)
-  brel_pdf_generator_kms_key_arn = try(module.brel_pdf_generator[0].brel_pdf_generator_kms_key_arn, null)
+  brel_lambda_assets_s3_arn      = module.brel_pdf_generator.lambda_assets_s3_arn
+  chromium_layer_arn             = module.brel_pdf_generator.chromium_layer_arn
+  brel_pdf_generator_kms_key_arn = module.brel_pdf_generator.brel_pdf_generator_kms_key_arn
 }
 
 module "cognito" {
@@ -138,7 +136,6 @@ module "pcdb_sync" {
 }
 
 module "brel_pdf_generator" {
-  count              = var.environment == "ecaas-intg" ? 1 : 0
   source             = "./modules/brel_pdf_generator"
   environment        = var.environment
   invoking_role_name = module.fhs_monolith_lambda.lambda_role_name
@@ -146,8 +143,8 @@ module "brel_pdf_generator" {
 }
 
 moved {
-  from = module.brel_pdf_generator
-  to   = module.brel_pdf_generator[0]
+  from = module.brel_pdf_generator[0]
+  to   = module.brel_pdf_generator
 }
 
 module "parameter_store" {
