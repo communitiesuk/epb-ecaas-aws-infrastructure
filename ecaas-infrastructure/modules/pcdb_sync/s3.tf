@@ -42,6 +42,14 @@ resource "aws_s3_bucket" "pcdb_non_sensitive" {
   force_destroy = false
 }
 
+resource "aws_s3_bucket_versioning" "pcdb_non_sensitive" {
+  bucket = aws_s3_bucket.pcdb_non_sensitive.id
+
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
 resource "aws_s3_bucket_public_access_block" "pcdb_non_sensitive" {
   bucket                  = aws_s3_bucket.pcdb_non_sensitive.id
   block_public_acls       = true
