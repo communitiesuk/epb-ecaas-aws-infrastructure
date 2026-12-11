@@ -63,28 +63,20 @@ variable "pcdb_api_password" {
   sensitive = true
 }
 
-# TODO: Remove default once added to staging and production tfvars
 variable "brel_download_secret" {
   type      = string
   sensitive = true
-  default   = ""
 }
 
-# TODO: Remove default once added to staging and production tfvars
 variable "gov_notify_api_key" {
   type      = string
   sensitive = true
-  default   = ""
 }
 
-# TODO: Remove default once added to staging and production tfvars
 variable "gov_notify_template_design_id" {
   type    = string
-  default = ""
 }
 
-# TODO: Remove default once added to staging and production tfvars
 variable "gov_notify_template_build_id" {
   type    = string
-  default = ""
 }
