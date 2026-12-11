@@ -16,6 +16,7 @@ resource "aws_lambda_function" "front_end_lambda" {
 
   environment {
     variables = {
+      APP_BASE_URL                    = "https://${var.domain_name}"
       NUXT_APP_CDN_URL                = "https://${var.domain_name}/static"
       NUXT_OAUTH_COGNITO_REDIRECT_URL = "https://${var.domain_name}/auth/cognito"
       ECAAS_AUTH_API_URL              = var.ecaas_auth_url
