@@ -24,7 +24,7 @@ resource "aws_kms_key" "brel_pdf_generator" {
         Sid    = "Allow CloudWatch Logs"
         Effect = "Allow"
         Principal = {
-          Service = "logs.${data.aws_region.brel_current.name}.amazonaws.com"
+          Service = "logs.${data.aws_region.brel_current.region}.amazonaws.com"
         }
         Action = [
           "kms:Encrypt*",
@@ -36,7 +36,7 @@ resource "aws_kms_key" "brel_pdf_generator" {
         Resource = "*"
         Condition = {
           ArnLike = {
-            "kms:EncryptionContext:aws:logs:arn" = "arn:aws:logs:${data.aws_region.brel_current.name}:${data.aws_caller_identity.brel_current.account_id}:log-group:*"
+            "kms:EncryptionContext:aws:logs:arn" = "arn:aws:logs:${data.aws_region.brel_current.region}:${data.aws_caller_identity.brel_current.account_id}:log-group:*"
           }
         }
       },

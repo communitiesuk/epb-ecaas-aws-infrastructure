@@ -71,3 +71,21 @@ variable "gtag_id" {
 variable "products_table_arn" {
   type = string
 }
+
+variable "brel_download_secret" {
+  type      = string
+  sensitive = true
+}
+
+variable "gov_notify_api_key" {
+  type      = string
+  sensitive = true
+}
+
+variable "gov_notify_template_design_id" {
+  type = string
+}
+
+variable "gov_notify_template_build_id" {
+  type = string
+}

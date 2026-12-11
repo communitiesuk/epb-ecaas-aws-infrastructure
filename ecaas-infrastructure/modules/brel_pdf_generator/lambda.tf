@@ -87,6 +87,9 @@ resource "aws_cloudwatch_metric_alarm" "brel_pdf_generator_errors" {
 
   # TODO: Left empty whilst only in integration but to connect to module.alerts SNS topic when releasing to production.
   alarm_actions = []
+  # alarm_actions = [
+  #   aws_sns_topic.cloudwatch_alerts.arn,
+  # ]
 }
 
 resource "aws_iam_role" "brel_pdf_generator_lambda_role" {
