@@ -89,3 +89,13 @@ variable "gov_notify_template_design_id" {
 variable "gov_notify_template_build_id" {
   type = string
 }
+
+variable "brel_pdf_storage_bucket_name" {
+  type        = string
+  description = "The name of the S3 bucket storing generated BREL PDFs"
+}
+
+variable "brel_pdf_storage_bucket_arn" {
+  type        = string
+  description = "The ARN of the S3 bucket storing generated BREL PDFs"
+}

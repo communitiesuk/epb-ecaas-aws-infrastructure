@@ -33,10 +33,11 @@ resource "aws_lambda_function" "front_end_lambda" {
       NUXT_PUBLIC_ENVIRONMENT         = var.environment
       NODE_OPTIONS                    = "--import ./sentry.server.config.mjs"
       NUXT_PUBLIC_GTAG_ID             = var.gtag_id
-      BREL_DOWNLOAD_SECRET          = var.brel_download_secret
-      GOV_NOTIFY_API_KEY            = var.gov_notify_api_key
-      GOV_NOTIFY_TEMPLATE_DESIGN_ID = var.gov_notify_template_design_id
-      GOV_NOTIFY_TEMPLATE_BUILD_ID  = var.gov_notify_template_build_id
+      BREL_DOWNLOAD_SECRET            = var.brel_download_secret
+      GOV_NOTIFY_API_KEY              = var.gov_notify_api_key
+      GOV_NOTIFY_TEMPLATE_DESIGN_ID   = var.gov_notify_template_design_id
+      GOV_NOTIFY_TEMPLATE_BUILD_ID    = var.gov_notify_template_build_id
+      PDF_STORAGE_BUCKET              = var.brel_pdf_storage_bucket_name
     }
   }
 
@@ -221,7 +222,7 @@ data "aws_iam_policy_document" "lambda_brel_report_policy" {
     ]
 
     resources = [
-      "arn:aws:s3:::epb-ecaas-*-brel-pdf-storage-*/*"
+      "${var.brel_pdf_storage_bucket_arn}/*"
     ]
   }
 }

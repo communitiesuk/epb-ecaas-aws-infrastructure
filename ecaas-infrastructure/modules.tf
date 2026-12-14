@@ -109,22 +109,24 @@ module "frontend_cdn_certificate" {
 }
 
 module "front_end" {
-  source                = "./modules/front_end"
-  environment           = var.environment
-  domain_name           = var.frontend_domain_name
-  cdn_certificate_arn   = module.frontend_cdn_certificate.certificate_arn
-  ecaas_api_url         = module.api_gateway.ecaas_api_url
-  ecaas_auth_url        = module.cognito.ecaas_auth_url
-  cognito_user_pool_id  = module.cognito.cognito_user_pool_id
-  nuxt_session_password = var.nuxt_session_password
-  sentry_auth_token     = var.sentry_auth_token
-  sentry_dsn            = var.sentry_dsn
-  gtag_id               = var.gtag_id
-  products_table_arn    = module.pcdb_sync.pcdb_sync_products_table_arn
+  source                        = "./modules/front_end"
+  environment                   = var.environment
+  domain_name                   = var.frontend_domain_name
+  cdn_certificate_arn           = module.frontend_cdn_certificate.certificate_arn
+  ecaas_api_url                 = module.api_gateway.ecaas_api_url
+  ecaas_auth_url                = module.cognito.ecaas_auth_url
+  cognito_user_pool_id          = module.cognito.cognito_user_pool_id
+  nuxt_session_password         = var.nuxt_session_password
+  sentry_auth_token             = var.sentry_auth_token
+  sentry_dsn                    = var.sentry_dsn
+  gtag_id                       = var.gtag_id
+  products_table_arn            = module.pcdb_sync.pcdb_sync_products_table_arn
   brel_download_secret          = var.brel_download_secret
   gov_notify_api_key            = var.gov_notify_api_key
   gov_notify_template_design_id = var.gov_notify_template_design_id
   gov_notify_template_build_id  = var.gov_notify_template_build_id
+  brel_pdf_storage_bucket_name = module.brel_pdf_generator.brel_pdf_storage_bucket_name
+  brel_pdf_storage_bucket_arn  = module.brel_pdf_generator.brel_pdf_storage_bucket_arn
 }
 
 module "pcdb_sync" {

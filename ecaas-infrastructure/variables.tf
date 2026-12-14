@@ -74,9 +74,9 @@ variable "gov_notify_api_key" {
 }
 
 variable "gov_notify_template_design_id" {
-  type    = string
+  type = string
 }
 
 variable "gov_notify_template_build_id" {
-  type    = string
+  type = string
 }

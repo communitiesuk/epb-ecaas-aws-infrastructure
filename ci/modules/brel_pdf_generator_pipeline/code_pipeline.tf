@@ -162,6 +162,6 @@ resource "aws_codepipeline" "brel_pdf_generator_pipeline_production" {
       }
     }
   }
-}	
+}
 
 

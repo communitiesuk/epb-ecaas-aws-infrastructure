@@ -21,3 +21,13 @@ output "lambda_assets_s3_arn" {
 output "chromium_layer_arn" {
   value = aws_lambda_layer_version.chromium_layer.layer_arn
 }
+
+output "brel_pdf_storage_bucket_name" {
+  value       = aws_s3_bucket.brel_pdf_storage.id
+  description = "The name of the S3 bucket storing generated BREL PDFs"
+}
+
+output "brel_pdf_storage_bucket_arn" {
+  value       = aws_s3_bucket.brel_pdf_storage.arn
+  description = "The ARN of the S3 bucket storing generated BREL PDFs"
+}
